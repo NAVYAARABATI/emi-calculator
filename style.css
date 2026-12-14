@@ -1,0 +1,426 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  font-family: Inter, Arial, Helvetica, sans-serif;
+  color: #182b3a;
+  background: #f3f7f8;
+  font-synthesis: none;
+}
+
+body {
+  min-height: 100vh;
+  padding: 24px;
+  background:
+    radial-gradient(circle at 10% 10%, rgba(31, 151, 112, 0.10), transparent 28rem),
+    #f3f7f8;
+}
+
+.page {
+  width: min(100%, 1080px);
+  margin: 0 auto;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 0 28px;
+}
+
+.brand {
+  color: #17365d;
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  text-decoration: none;
+}
+
+.brand span {
+  color: #16845f;
+}
+
+.topbar-note {
+  color: #718096;
+  font-size: 13px;
+}
+
+.calculator-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(340px, 1.1fr);
+  align-items: center;
+  gap: clamp(28px, 6vw, 76px);
+}
+
+.intro-panel {
+  padding: 30px 0;
+}
+
+.eyebrow {
+  margin-bottom: 16px;
+  color: #16845f;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.intro-panel h1 {
+  max-width: 480px;
+  margin-bottom: 18px;
+  color: #17365d;
+  font-size: clamp(34px, 4.5vw, 52px);
+  line-height: 1.12;
+  letter-spacing: -1.8px;
+}
+
+.intro-copy {
+  max-width: 440px;
+  color: #657586;
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+.mini-note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 28px;
+  color: #476354;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.note-icon {
+  display: grid;
+  width: 25px;
+  height: 25px;
+  place-items: center;
+  border-radius: 50%;
+  background: #dff2e9;
+  color: #16845f;
+  font-weight: 800;
+}
+
+.calculator-card {
+  width: 100%;
+  padding: clamp(22px, 3vw, 34px);
+  border: 1px solid #e3eaf0;
+  border-radius: 20px;
+  background: #ffffff;
+  box-shadow: 0 18px 50px rgba(24, 52, 77, 0.10);
+}
+
+.card-heading {
+  margin-bottom: 25px;
+}
+
+.card-heading h2 {
+  margin-bottom: 7px;
+  color: #17365d;
+  font-size: 24px;
+}
+
+.card-heading p {
+  color: #778494;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.form-group {
+  margin-bottom: 19px;
+}
+
+label {
+  display: block;
+  margin-bottom: 9px;
+  color: #263747;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+label span {
+  color: #7b8794;
+  font-weight: 400;
+}
+
+input {
+  display: block;
+  width: 100%;
+  min-height: 49px;
+  padding: 13px 14px;
+  border: 1px solid #d5dee6;
+  border-radius: 9px;
+  outline: none;
+  background: #fff;
+  color: #182b3a;
+  font: inherit;
+  font-size: 15px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input::placeholder {
+  color: #a0aab5;
+}
+
+input:focus {
+  border-color: #16845f;
+  box-shadow: 0 0 0 3px rgba(22, 132, 95, 0.13);
+}
+
+.calculate-button,
+.reset-button {
+  width: 100%;
+  min-height: 49px;
+  border: 0;
+  border-radius: 9px;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.calculate-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 7px;
+  background: #16845f;
+  color: #fff;
+}
+
+.calculate-button:hover {
+  background: #116b4c;
+  transform: translateY(-1px);
+}
+
+.reset-button {
+  margin-top: 9px;
+  background: #f0f5f3;
+  color: #426354;
+}
+
+.reset-button:hover {
+  background: #e4eee9;
+}
+
+.calculate-button:focus-visible,
+.reset-button:focus-visible {
+  outline: 3px solid #9ad8bd;
+  outline-offset: 3px;
+}
+
+.error-message {
+  min-height: 18px;
+  margin-top: 10px;
+  color: #c62828;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.results {
+  margin-top: 17px;
+  padding: 20px;
+  border: 1px solid #dceee4;
+  border-radius: 13px;
+  background: #f5fbf7;
+}
+
+.results h2 {
+  margin-bottom: 15px;
+  color: #17365d;
+  font-size: 18px;
+}
+
+.emi-highlight {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 13px;
+  padding: 16px;
+  border-radius: 10px;
+  background: #e3f3e9;
+}
+
+.emi-highlight span {
+  color: #426354;
+  font-size: 13px;
+}
+
+.emi-highlight strong {
+  color: #116b4c;
+  font-size: clamp(23px, 4vw, 29px);
+  overflow-wrap: anywhere;
+}
+
+.result-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid #deebe2;
+  color: #536272;
+  font-size: 14px;
+}
+
+.result-row strong {
+  color: #263747;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.total-row {
+  border-bottom: 0;
+  color: #263747;
+  font-weight: 700;
+}
+
+.disclaimer {
+  margin-top: 11px;
+  color: #7a8792;
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+footer {
+  padding: 26px 0 8px;
+  color: #8995a1;
+  font-size: 12px;
+  text-align: center;
+}
+
+/* Tablet layout */
+@media (max-width: 800px) {
+  body {
+    padding: 20px;
+  }
+
+  .calculator-layout {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    max-width: 560px;
+    margin: 0 auto;
+  }
+
+  .intro-panel {
+    padding: 12px 0 8px;
+  }
+
+  .intro-panel h1 {
+    max-width: 600px;
+    font-size: clamp(32px, 7vw, 44px);
+  }
+
+  .intro-copy {
+    max-width: 600px;
+  }
+
+  .mini-note {
+    margin-top: 17px;
+  }
+}
+
+/* Mobile layout */
+@media (max-width: 480px) {
+  body {
+    padding: 14px 12px;
+  }
+
+  .topbar {
+    padding: 5px 2px 20px;
+  }
+
+  .brand {
+    font-size: 21px;
+  }
+
+  .topbar-note {
+    font-size: 11px;
+  }
+
+  .intro-panel {
+    padding: 8px 3px 5px;
+  }
+
+  .eyebrow {
+    margin-bottom: 10px;
+    font-size: 11px;
+  }
+
+  .intro-panel h1 {
+    margin-bottom: 12px;
+    font-size: 32px;
+    letter-spacing: -1px;
+  }
+
+  .intro-copy {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .mini-note {
+    margin-top: 14px;
+    font-size: 12px;
+  }
+
+  .calculator-card {
+    padding: 22px 17px;
+    border-radius: 15px;
+  }
+
+  .card-heading {
+    margin-bottom: 21px;
+  }
+
+  .card-heading h2 {
+    font-size: 21px;
+  }
+
+  .form-group {
+    margin-bottom: 17px;
+  }
+
+  input,
+  .calculate-button,
+  .reset-button {
+    min-height: 47px;
+    font-size: 14px;
+  }
+
+  .results {
+    padding: 16px 13px;
+  }
+
+  .result-row {
+    font-size: 12px;
+  }
+
+  footer {
+    padding-top: 20px;
+  }
+}
+
+/* Small phones */
+@media (max-width: 350px) {
+  .intro-panel h1 {
+    font-size: 28px;
+  }
+
+  .calculator-card {
+    padding: 19px 13px;
+  }
+
+  .result-row {
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .result-row strong {
+    text-align: left;
+  }
+}
